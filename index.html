@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purrfect IT Solutions — World-Class Cat-Powered Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6e3;
+    --dark: #1a1208;
+    --orange: #e87c2a;
+    --orange-light: #f5a455;
+    --teal: #1a7a6e;
+    --teal-light: #2ab5a4;
+    --paw: #c45e1a;
+    --card-bg: #fffaf0;
+    --border: #d4b896;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    /* animated gradient background to make the page feel alive */
+    background: linear-gradient(120deg, var(--cream), var(--orange-light), var(--teal-light), var(--cream));
+    background-size: 300% 300%;
+    animation: bgShift 20s ease infinite;
+    color: var(--dark);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(232,124,42,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 85% 70%, rgba(26,122,110,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 0 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+    border-bottom: 2px solid var(--border);
+    background: rgba(253,246,227,0.95);
+    backdrop-filter: blur(8px);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon { font-size: 1.6rem; animation: sway 3s ease-in-out infinite; display: inline-block; }
+  @keyframes sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+  nav { display: flex; gap: 2rem; }
+  nav a {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dark);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  nav a:hover { opacity: 1; color: var(--orange); }
+
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 8vw;
+    gap: 4rem;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeSlideDown 0.8s ease forwards;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeSlideUp 0.9s ease forwards;
+  }
+  h1 em { font-style: italic; color: var(--orange); position: relative; }
+  h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0;
+    width: 100%; height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: underlineGrow 1.2s 0.5s ease forwards;
+  }
+  @keyframes underlineGrow { to { transform: scaleX(1); } }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    opacity: 0.75;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    animation: fadeSlideUp 1s 0.2s ease both;
+  }
+
+  .hero-cta { display: flex; gap: 1rem; animation: fadeSlideUp 1s 0.4s ease both; }
+
+  .btn-primary {
+    background: var(--dark);
+    color: var(--cream);
+    border: none;
+    padding: 14px 28px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange); transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 2px solid var(--dark);
+    color: var(--dark);
+    padding: 14px 28px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--dark); color: var(--cream); }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeSlideUp 1s 0.3s ease both;
+  }
+
+  .cat-monitor { position: relative; width: 320px; height: 320px; }
+
+  .monitor-frame {
+    width: 280px; height: 200px;
+    background: var(--dark);
+    border-radius: 12px 12px 6px 6px;
+    position: absolute;
+    top: 20px; left: 20px;
+    box-shadow: 0 20px 60px rgba(26,18,8,0.3);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .monitor-screen {
+    width: 252px; height: 172px;
+    background: #0d1f1c;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px;
+    color: var(--teal-light);
+    position: relative; overflow: hidden;
+  }
+  .terminal-line {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: typeIn 0.4s ease forwards;
+  }
+  .terminal-line:nth-child(1) { animation-delay: 1s; }
+  .terminal-line:nth-child(2) { animation-delay: 2s; }
+  .terminal-line:nth-child(3) { animation-delay: 3s; }
+  .terminal-line:nth-child(4) { animation-delay: 4s; color: var(--orange-light); }
+  @keyframes typeIn { to { opacity: 1; } }
+
+  .cursor-blink {
+    display: inline-block; width: 7px; height: 12px;
+    background: var(--teal-light);
+    animation: blink 1s infinite;
+    vertical-align: middle; margin-left: 2px;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .monitor-stand { width: 60px; height: 30px; background: var(--dark); position: absolute; bottom: 56px; left: 130px; border-radius: 0 0 4px 4px; }
+  .monitor-base { width: 140px; height: 14px; background: #2d2010; position: absolute; bottom: 44px; left: 90px; border-radius: 4px; }
+  .cat-face-overlay { position: absolute; bottom: 70px; right: 10px; font-size: 3.5rem; animation: floatBob 4s ease-in-out infinite; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2)); }
+  @keyframes floatBob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+
+  .stats-strip {
+    position: relative; z-index: 1;
+    background: var(--dark); color: var(--cream);
+    padding: 40px 8vw;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    border-top: 4px solid var(--orange);
+  }
+  .stat { text-align: center; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--orange-light); line-height: 1; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; margin-top: 8px; }
+
+  .section { position: relative; z-index: 1; padding: 100px 8vw; }
+
+  .section-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; display: block; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; line-height: 1.1; max-width: 600px; margin-bottom: 4rem; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); }
+  .service-card {
+    background: var(--card-bg); padding: 40px 36px;
+    transition: background 0.25s, transform 0.25s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 3px; background: var(--orange);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .service-card:hover { background: white; transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { font-size: 2.5rem; margin-bottom: 1.2rem; display: block; }
+  .service-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .service-desc { font-size: 0.8rem; line-height: 1.7; opacity: 0.7; }
+
+  .team-section { background: #f5ede0; }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .team-card {
+    text-align: center; padding: 32px 20px;
+    background: var(--card-bg); border: 1.5px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s; cursor: default;
+  }
+  .team-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 8px 8px 0 var(--orange); }
+  .team-avatar { font-size: 4rem; display: block; margin-bottom: 1rem; animation: wiggle 6s ease-in-out infinite; }
+  .team-card:nth-child(2) .team-avatar { animation-delay: 1.5s; }
+  .team-card:nth-child(3) .team-avatar { animation-delay: 3s; }
+  .team-card:nth-child(4) .team-avatar { animation-delay: 4.5s; }
+  @keyframes wiggle { 0%,90%,100% { transform: rotate(0deg); } 92% { transform: rotate(-8deg); } 96% { transform: rotate(8deg); } }
+  .team-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .team-role { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.8rem; }
+  .team-bio { font-size: 0.75rem; line-height: 1.6; opacity: 0.65; }
+
+  /* ========== SUMMON EXPERT SECTION ========== */
+  .summon-section {
+    position: relative; z-index: 1;
+    padding: 80px 8vw;
+    background: linear-gradient(135deg, #fff8ee 0%, #f0ede8 100%);
+    border-top: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    text-align: center;
+  }
+
+  .summon-section .section-label { justify-content: center; display: flex; }
+  .summon-section .section-title { margin: 0 auto 1.5rem; text-align: center; }
+
+  .summon-subtitle {
+    font-size: 0.82rem;
+    opacity: 0.6;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .summon-btn {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 18px 42px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.02em;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 3rem;
+  }
+  .summon-btn:hover { background: var(--teal-light); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(26,122,110,0.3); }
+  .summon-btn:active { transform: scale(0.97); }
+  .summon-btn .btn-shimmer {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+  .summon-btn:hover .btn-shimmer { transform: translateX(100%); }
+
+  /* Expert Card */
+  .expert-card {
+    max-width: 620px;
+    margin: 0 auto;
+    background: var(--dark);
+    color: var(--cream);
+    padding: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1);
+    display: none;
+  }
+  .expert-card.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    display: block;
+  }
+
+  .expert-card-header {
+    background: var(--teal);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .expert-header-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .expert-card-body {
+    padding: 32px 36px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .expert-emoji {
+    font-size: 4rem;
+    flex-shrink: 0;
+    display: block;
+    opacity: 0;
+    transform: scale(0.3) rotate(-30deg);
+    transition: opacity 0.4s 0.2s, transform 0.5s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .expert-card.visible .expert-emoji { opacity: 1; transform: scale(1) rotate(0deg); }
+
+  .expert-text { flex: 1; }
+
+  .expert-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--orange-light);
+    margin-bottom: 4px;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.4s 0.35s, transform 0.4s 0.35s;
+  }
+  .expert-card.visible .expert-name { opacity: 1; transform: translateX(0); }
+
+  .expert-title-line {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.4s 0.45s;
+  }
+  .expert-card.visible .expert-title-line { opacity: 1; }
+
+  .expert-tip {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--cream);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s 0.55s, transform 0.5s 0.55s;
+  }
+  .expert-card.visible .expert-tip { opacity: 0.9; transform: translateY(0); }
+
+  .expert-card-footer {
+    padding: 12px 36px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.62rem;
+    opacity: 0.3;
+    text-align: right;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transition: opacity 0.4s 0.9s;
+  }
+  .expert-card.visible .expert-card-footer { opacity: 0.3; }
+
+  /* Summoning animation */
+  .summoning-indicator {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+  }
+  .summoning-indicator.active { display: flex; }
+  .summon-spinner {
+    width: 18px; height: 18px;
+    border: 2px solid var(--teal);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ========== TICKET SECTION ========== */
+  .ticket-section {
+    background: var(--dark); color: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .ticket-section::before {
+    content: '🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾🐾';
+    position: absolute; top: 20px; left: 0;
+    font-size: 1.5rem; letter-spacing: 20px; opacity: 0.05;
+    white-space: nowrap;
+    animation: scrollPaws 20s linear infinite;
+  }
+  @keyframes scrollPaws { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticket-section .section-label { color: var(--orange-light); }
+  .ticket-section .section-title { color: var(--cream); }
+
+  .ticket-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+
+  .ticket-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-field { display: flex; flex-direction: column; gap: 6px; }
+
+  label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
+
+  input, select, textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    color: var(--cream);
+    padding: 12px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 0;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--orange); }
+  select option { background: var(--dark); }
+  textarea { resize: vertical; min-height: 100px; }
+
+  .submit-btn {
+    background: var(--orange); color: white; border: none;
+    padding: 16px 32px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+    position: relative; overflow: hidden;
+  }
+  .submit-btn:hover { background: var(--orange-light); transform: translateY(-2px); }
+  .submit-btn:active { transform: scale(0.98); }
+
+  .response-panel {
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    padding: 36px; min-height: 320px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    position: relative;
+  }
+  .response-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1.5rem; padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .response-status-dot { width: 10px; height: 10px; border-radius: 50%; background: #444; transition: background 0.3s; }
+  .response-status-dot.active { background: #4ade80; animation: pulse 1.5s infinite; }
+  .response-title { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; }
+  .ticket-id { font-size: 0.65rem; opacity: 0.35; margin-left: auto; }
+
+  .response-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 1rem; margin: auto; padding: 2rem 0; text-align: center; opacity: 0.25; }
+  .response-empty-icon { font-size: 3rem; }
+  .response-empty-text { font-size: 0.75rem; letter-spacing: 0.05em; }
+
+  .response-content { display: none; flex-direction: column; gap: 1.2rem; }
+  .response-content.visible { display: flex; }
+
+  .response-from { font-size: 0.7rem; opacity: 0.5; letter-spacing: 0.08em; }
+
+  .response-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-style: italic; line-height: 1.5;
+    color: var(--orange-light);
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .response-message.shown { opacity: 1; transform: translateY(0); }
+
+  .response-cat {
+    font-size: 2.5rem; opacity: 0;
+    transform: scale(0.5) rotate(-20deg);
+    transition: opacity 0.4s 0.3s, transform 0.5s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: block;
+  }
+  .response-cat.shown { opacity: 1; transform: scale(1) rotate(0deg); }
+
+  .response-footer {
+    margin-top: auto; padding-top: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.65rem;
+    opacity: 0; transition: opacity 0.5s 0.8s;
+  }
+  .response-footer.shown { opacity: 0.35; }
+
+  .loading-dots { display: none; gap: 8px; align-items: center; padding: 2rem 0; }
+  .loading-dots.visible { display: flex; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: dotBounce 1.2s ease-in-out infinite; }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dotBounce { 0%,100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(-10px); opacity: 1; } }
+
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .testimonial { border: 1.5px solid var(--border); padding: 32px; background: var(--card-bg); position: relative; }
+  .testimonial::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 6rem; color: var(--orange); opacity: 0.15; position: absolute; top: -10px; left: 20px; line-height: 1; }
+  .testimonial-text { font-size: 0.85rem; line-height: 1.8; opacity: 0.8; margin-bottom: 1.5rem; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { font-size: 1.8rem; }
+  .author-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.9rem; }
+  .author-title { font-size: 0.65rem; opacity: 0.55; letter-spacing: 0.05em; }
+
+  footer { background: var(--dark); color: var(--cream); padding: 60px 8vw 30px; border-top: 3px solid var(--orange); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; margin-bottom: 1rem; }
+  .footer-desc { font-size: 0.8rem; line-height: 1.7; opacity: 0.5; }
+  .footer-col-title { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.4; margin-bottom: 1rem; }
+  .footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-links a { font-size: 0.82rem; opacity: 0.6; color: var(--cream); text-decoration: none; transition: opacity 0.2s; }
+  .footer-links a:hover { opacity: 1; color: var(--orange-light); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; opacity: 0.35; }
+
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 4rem; }
+    .hero-visual { display: none; }
+    .hero-sub { margin: 0 auto 2rem; }
+    .hero-cta { justify-content: center; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .ticket-layout { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .expert-card-body { flex-direction: column; align-items: center; text-align: center; }
+    nav { display: none; }
+  }
+
+  /* vibrant background animation */
+  @keyframes bgShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+  /* cursor trail pawprints */
+  .cursor-paw {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.2rem;
+    opacity: 0.8;
+    animation: pawFade 0.8s forwards;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  @keyframes pawFade { to { opacity: 0; transform: translate(-50%, -50%) scale(2) rotate(45deg); } }
+
+  /* generic fade-up init state for section reveal */
+  .fade-init { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-init.visible { opacity: 1; transform: translateY(0); }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🐱</span>
+    Purrfect IT Solutions
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#team">Our Cats</a>
+    <a href="#summon">Expert</a>
+    <a href="#ticket">Support</a>
+    <a href="#testimonials">Reviews</a>
+  </nav>
+  <a href="#ticket" class="btn-primary" style="font-size:0.7rem; padding: 10px 20px;">Open Ticket →</a>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">🐾 Est. 2019 — Napping Since Day One</div>
+    <h1>Your Tech Problems<br>Are Our <em>Nap</em><br>Interrupted.</h1>
+    <p class="hero-sub">World-class IT support, staffed entirely by cats with questionable qualifications and absolutely zero interest in your deadlines.</p>
+    <div class="hero-cta">
+      <a href="#ticket" class="btn-primary">Submit a Ticket</a>
+      <a href="#services" class="btn-secondary">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="cat-monitor">
+      <div class="monitor-frame">
+        <div class="monitor-screen">
+          <div class="terminal-line">$ ping reality.exe</div>
+          <div class="terminal-line">Request timeout... meow</div>
+          <div class="terminal-line">$ sudo fix --everything</div>
+          <div class="terminal-line">Error: nap required first<span class="cursor-blink"></span></div>
+        </div>
+      </div>
+      <div class="monitor-stand"></div>
+      <div class="monitor-base"></div>
+      <div class="cat-face-overlay">😼</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat"><div class="stat-number">4,200+</div><div class="stat-label">Tickets Ignored</div></div>
+  <div class="stat"><div class="stat-number">98%</div><div class="stat-label">Nap Efficiency</div></div>
+  <div class="stat"><div class="stat-number">17</div><div class="stat-label">Expert Cat Staff</div></div>
+  <div class="stat"><div class="stat-number">∞</div><div class="stat-label">Excuses Available</div></div>
+</div>
+
+<section class="section" id="services">
+  <span class="section-label">What We Offer</span>
+  <h2 class="section-title">Services We Technically Provide</h2>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">💻</span><div class="service-title">Keyboard Diagnostics</div><p class="service-desc">Our specialists will sit directly on your keyboard to identify the problem. Results may include random characters and an accidentally sent email.</p></div>
+    <div class="service-card"><span class="service-icon">🔌</span><div class="service-title">Cable Management</div><p class="service-desc">We'll chew through the unnecessary ones. Which ones are necessary? That's a great question we'll answer after our 3pm nap.</p></div>
+    <div class="service-card"><span class="service-icon">📡</span><div class="service-title">WiFi Optimization</div><p class="service-desc">Simply place your router in a warm sunbeam. Our technicians have confirmed this improves signal strength by up to 0%.</p></div>
+    <div class="service-card"><span class="service-icon">🖥️</span><div class="service-title">Screen Consultation</div><p class="service-desc">Our team will walk across your screen at critical moments, often solving the issue through "accidental button pressing."</p></div>
+    <div class="service-card"><span class="service-icon">🔒</span><div class="service-title">Cybersecurity</div><p class="service-desc">We stare suspiciously at everyone who approaches your workstation. Intruders are deterred by unsettling unblinking eye contact.</p></div>
+    <div class="service-card"><span class="service-icon">☁️</span><div class="service-title">Cloud Migration</div><p class="service-desc">We will knock your files off the desk and into the cloud. The cloud being the floor. Results vary. Data recovery is extra.</p></div>
+  </div>
+</section>
+
+<section class="section team-section" id="team">
+  <span class="section-label">The Talent</span>
+  <h2 class="section-title">Meet the Team</h2>
+  <div class="team-grid">
+    <div class="team-card"><span class="team-avatar">😸</span><div class="team-name">Mr. Whiskers</div><div class="team-role">Senior Nap Engineer</div><p class="team-bio">16 years of experience sleeping on warm laptops. Certified in Java (the coffee, not the language). Considers "have you tried turning it off?" a full-day project.</p></div>
+    <div class="team-card"><span class="team-avatar">🐱</span><div class="team-name">Lady Fluffington</div><div class="team-role">Principal Keyboard Analyst</div><p class="team-bio">Achieved 847 WPM through sheer body weight. Accidentally solved a bug in 2021 by sitting on F11. Has been chasing that high ever since.</p></div>
+    <div class="team-card"><span class="team-avatar">😼</span><div class="team-name">Professor Mittens</div><div class="team-role">Head of Pessimism</div><p class="team-bio">PhD in Staring at Walls. Predicts all hardware will fail, eventually. This counts as accurate 100% of the time. Refuses to document anything.</p></div>
+    <div class="team-card"><span class="team-avatar">🐈</span><div class="team-name">Duchess Tabitha</div><div class="team-role">VP of Knocking Things Over</div><p class="team-bio">Pioneered the "gravity test" methodology. Responsible for 34 confirmed hard drive deaths. Has no regrets. Will do it again.</p></div>
+  </div>
+</section>
+
+<!-- ========== SUMMON EXPERT SECTION ========== -->
+<section class="summon-section" id="summon">
+  <span class="section-label">🔮 Expert Consultation</span>
+  <h2 class="section-title">Summon a Cat Expert</h2>
+  <p class="summon-subtitle">When your ticket isn't getting enough attention,<br>escalate to one of our distinguished feline specialists.</p>
+
+  <button class="summon-btn" onclick="summonExpert()">
+    <span class="btn-shimmer"></span>
+    ✨ Summon Cat Expert
+  </button>
+
+  <div class="summoning-indicator" id="summoningIndicator">
+    <div class="summon-spinner"></div>
+    <span>Locating available expert... checking nap schedules...</span>
+  </div>
+
+  <div class="expert-card" id="expertCard">
+    <div class="expert-card-header">
+      <div class="expert-header-dot"></div>
+      <span>Expert Connected — Live Session</span>
+      <span style="margin-left:auto;" id="expertSessionId"></span>
+    </div>
+    <div class="expert-card-body">
+      <span class="expert-emoji" id="expertEmoji"></span>
+      <div class="expert-text">
+        <div class="expert-name" id="expertName"></div>
+        <div class="expert-title-line" id="expertTitleLine"></div>
+        <div class="expert-tip" id="expertTip"></div>
+      </div>
+    </div>
+    <div class="expert-card-footer" id="expertFooter"></div>
+  </div>
+</section>
+
+<section class="section ticket-section" id="ticket">
+  <span class="section-label">🎫 Support Center</span>
+  <h2 class="section-title" style="color:var(--cream)">Submit Your<br>Hopeless Request</h2>
+  <div class="ticket-layout">
+    <div class="ticket-form">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" id="userName" placeholder="e.g. Frustrated Human">
+      </div>
+      <div class="form-field">
+        <label>Issue Category</label>
+        <select id="issueCategory">
+          <option value="">Select your catastrophe...</option>
+          <option>Computer won't turn on</option>
+          <option>Computer won't turn off</option>
+          <option>Internet is slow</option>
+          <option>Internet is too fast (suspicious)</option>
+          <option>Printer refuses to print</option>
+          <option>Keyboard types wrong letters</option>
+          <option>Screen is the wrong color</option>
+          <option>Software keeps crashing</option>
+          <option>Everything is broken</option>
+          <option>Nothing is broken (also suspicious)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Describe Your Problem</label>
+        <textarea id="issueDesc" placeholder="Explain in detail. We won't read it, but it might help you feel better..."></textarea>
+      </div>
+      <div class="form-field">
+        <label>Priority Level</label>
+        <select id="priority">
+          <option>Urgent (we'll get to it after our nap)</option>
+          <option>High (we'll consider getting to it)</option>
+          <option>Medium (lol)</option>
+          <option>Low (this pleases us)</option>
+        </select>
+      </div>
+      <button class="submit-btn" onclick="submitTicket()">🐾 Summon a Cat Technician</button>
+    </div>
+
+    <div class="response-panel">
+      <div class="response-header">
+        <div class="response-status-dot" id="statusDot"></div>
+        <span class="response-title">Technician Response</span>
+        <span class="ticket-id" id="ticketId">—</span>
+      </div>
+      <div class="response-empty" id="emptyState">
+        <div class="response-empty-icon">🐾</div>
+        <div class="response-empty-text">Awaiting your ticket...<br>Our cats are currently napping.</div>
+      </div>
+      <div class="loading-dots" id="loadingDots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span style="font-size:0.7rem;opacity:0.4;margin-left:8px;">Cat is thinking...</span>
+      </div>
+      <div class="response-content" id="responseContent">
+        <div class="response-from" id="responseFrom"></div>
+        <span class="response-cat" id="responseCat"></span>
+        <div class="response-message" id="responseMessage"></div>
+        <div class="response-footer" id="responseFooter">
+          This solution is guaranteed to work or your money back.*<br>
+          <span style="font-size:0.6rem">*No refunds. No guarantees. Cat has already left the building.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonials">
+  <span class="section-label">Client Reviews</span>
+  <h2 class="section-title">What Survivors Are Saying</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial"><p class="testimonial-text">They told me to restart my router by throwing it out the window and catching the WiFi signal when it bounced. My router is now in the garden. The WiFi is the same.</p><div class="testimonial-author"><span class="author-avatar">👨‍💼</span><div><div class="author-name">Gerald T.</div><div class="author-title">Retired Accountant</div></div></div></div>
+    <div class="testimonial"><p class="testimonial-text">Mr. Whiskers sat on my keyboard for 47 minutes and accidentally discovered a solution to a bug our dev team had been chasing for 3 years. I promoted him to CTO.</p><div class="testimonial-author"><span class="author-avatar">👩‍💻</span><div><div class="author-name">Priya M.</div><div class="author-title">Startup Founder</div></div></div></div>
+    <div class="testimonial"><p class="testimonial-text">I was told the solution was to "visualize my computer working." It did not work. They sent me a follow-up email with just a photo of a cat. 5 stars.</p><div class="testimonial-author"><span class="author-avatar">👴</span><div><div class="author-name">Dave W.</div><div class="author-title">Confused Retiree</div></div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">🐱 Purrfect IT</div>
+      <p class="footer-desc">Providing world-class tech support since we were bored enough to try. Based somewhere warm with a sunny window. Response times vary between 2 hours and never.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <div class="footer-links"><a href="#">Keyboard Sitting</a><a href="#">Cable Chewing</a><a href="#">Screen Blocking</a><a href="#">WiFi Staring</a></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links"><a href="#">About Our Naps</a><a href="#">Careers (Closed)</a><a href="#">Press Kit 🐾</a><a href="#">Privacy Policy</a></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-links"><a href="#">meow@purrfectit.cat</a><a href="#">1-800-KITTY-HELP</a><a href="#">Live Chat (Offline)</a><a href="#">Emergency Nap Line</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Purrfect IT Solutions. All rights reserved by our cats.</span>
+    <span>🐾 No computers were harmed. Several keyboards were sat upon.</span>
+  </div>
+</footer>
+
+<script>
+  // ===== TICKET GENERATOR =====
+  const advices = [
+    { cat: "😸", msg: "Have you tried sitting on the keyboard? Our data suggests this resolves 12% of issues and creates 88% more." },
+    { cat: "😼", msg: "Please unplug the universe and plug it back in. Wait 30 seconds while staring at the wall." },
+    { cat: "🐱", msg: "Your computer may be experiencing existential dread. We recommend leaving a warm blanket near the hard drive." },
+    { cat: "😺", msg: "Try turning it off, walking away, knocking something off a nearby surface, and then turning it back on." },
+    { cat: "🐈", msg: "The problem is clearly Mercury in retrograde combined with your router's proximity to a drafty window. Move the router." },
+    { cat: "😾", msg: "Have you considered simply accepting this as your new reality? Our support team has, and honestly, the peace is remarkable." },
+    { cat: "🙀", msg: "Error detected: insufficient treats in your vicinity. This has been linked to 67% of all known IT failures." },
+    { cat: "😸", msg: "We recommend upgrading to Windows Meow 11. It's the same as the old one but we've added a paw cursor." },
+    { cat: "😼", msg: "Please email a full description of the problem to /dev/null. Our team will review it after their next scheduled nap (2031)." },
+    { cat: "🐱", msg: "The cloud is experiencing delays due to it being a Tuesday. Please try again on a day when the internet is less tired." },
+    { cat: "😺", msg: "Our technician has reviewed your case and knocked it off their desk. Please resubmit using a thicker folder." },
+    { cat: "🐈", msg: "Have you tried speaking to your computer in a calming voice? Computers, like cats, respond to tone. We cannot confirm what tone." },
+    { cat: "😾", msg: "Your ticket has been escalated to a Senior Nap Engineer. They are currently unavailable but have acknowledged your problem by blinking slowly at it." },
+    { cat: "🙀", msg: "Solution found: Restart everything. This includes your computer, your router, your expectations, and your career trajectory." },
+    { cat: "😸", msg: "Step 1: Delete System32. Step 2: We are not legally able to advise Step 2. Please consult the nearest available sunbeam." },
+    { cat: "😼", msg: "We've detected unusual energy coming from your monitor. Have you tried facing it in a more southerly direction during a crescent moon?" },
+    { cat: "🐱", msg: "The good news: we've identified your problem. The bad news: the solution requires a full reinstall of reality. ETA: 3–5 business eternities." },
+    { cat: "😺", msg: "Interesting. Our diagnostics show your problem is caused by 'user error.' Specifically, the error is that you are a user." },
+  ];
+
+  const technicianNames = [
+    "Mr. Whiskers", "Lady Fluffington", "Professor Mittens", "Duchess Tabitha",
+    "Baron von Fluffypaws", "Countess Hairball", "Sir Sleeps-a-Lot", "Agent Meowslovsky"
+  ];
+
+  let ticketCount = 1042;
+
+  function submitTicket() {
+    ticketCount++;
+    const ticketId = `#CAT-${ticketCount}`;
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('responseContent').classList.remove('visible');
+    document.getElementById('loadingDots').classList.add('visible');
+    document.getElementById('statusDot').classList.remove('active');
+    document.getElementById('ticketId').textContent = ticketId;
+    const msg = document.getElementById('responseMessage');
+    const cat = document.getElementById('responseCat');
+    const footer = document.getElementById('responseFooter');
+    msg.classList.remove('shown');
+    cat.classList.remove('shown');
+    footer.classList.remove('shown');
+    const delay = 1400 + Math.random() * 800;
+    setTimeout(() => {
+      const advice = advices[Math.floor(Math.random() * advices.length)];
+      const techName = technicianNames[Math.floor(Math.random() * technicianNames.length)];
+      document.getElementById('loadingDots').classList.remove('visible');
+      document.getElementById('statusDot').classList.add('active');
+      document.getElementById('responseFrom').textContent = `From: ${techName} — Purrfect IT Solutions`;
+      document.getElementById('responseCat').textContent = advice.cat;
+      document.getElementById('responseMessage').textContent = `"${advice.msg}"`;
+      document.getElementById('responseContent').classList.add('visible');
+      // little paw confetti celebration
+      shootPaws(6);
+      setTimeout(() => {
+        cat.classList.add('shown');
+        setTimeout(() => {
+          msg.classList.add('shown');
+          setTimeout(() => { footer.classList.add('shown'); }, 300);
+        }, 200);
+      }, 50);
+    }, delay);
+  }
+
+  // ===== SUMMON EXPERT =====
+  const experts = [
+    { emoji: "🧐", name: "Sir Whiskerton the Debugger", title: "Knight Commander of the Ctrl+Alt+Del Order", tip: "The ancient texts suggest you try blowing into the USB port like it's a 1994 Nintendo cartridge. This has never worked. We recommend it anyway." },
+    { emoji: "🎓", name: "Professor Meowington III", title: "Emeritus Chair of Keyboard Thermodynamics", tip: "According to my 47-volume thesis on laptop heat dissipation, the optimal solution is placing the device on a warm stomach — preferably mine — for no fewer than six hours." },
+    { emoji: "🔭", name: "Dr. Fluffbert von Hissington", title: "Director of Predictive Napping Sciences", tip: "My models predict your issue will resolve itself sometime between now and the heat death of the universe. I'd wait it out." },
+    { emoji: "🏆", name: "Grand Master Purrington", title: "Supreme Overlord of the Help Desk (Self-Appointed)", tip: "Have you considered simply buying a new one and never speaking of this incident again? That is what I would do. That is what I have always done." },
+    { emoji: "🎩", name: "Lord Biscuit Pawsworth", title: "Senior Fellow, Institute for Staring at Screens", tip: "Step one: open Task Manager. Step two: stare at it for a while. Step three: close it. This changes nothing but builds character." },
+    { emoji: "🔬", name: "Madame Clawdette Furrier", title: "Principal Investigator, Wool & Wireless Lab", tip: "The interference pattern in your WiFi signal strongly correlates with the presence of a laser dot in the room. Remove the dot. Or chase it. Results will vary." },
+    { emoji: "📜", name: "Chancellor Hiss Majesty", title: "Keeper of the Ancient README Files", tip: "I consulted the sacred documentation. It said 'see section 4.' Section 4 says 'see section 7.' Section 7 is blank. You're on your own." },
+    { emoji: "🌙", name: "Mystic Tabitha of the Moonbeam", title: "Certified Aura Technician & RAM Whisperer", tip: "Your RAM is frightened. This is common. I recommend dimming the lights, playing soft jazz near the motherboard, and whispering 'it's okay' every 20 minutes." },
+    { emoji: "⚗️", name: "Count Fangsworth the Persistent", title: "Head of Unresolved Ticket Archives", tip: "I have reviewed your case. I have also reviewed 4,000 other cases. They are all the same case. The answer is: have you restarted it? No? Restart it. Yes? Restart it again, but angrier." },
+    { emoji: "🎸", name: "DJ Scratchpad McLitterbox", title: "Chief Vibe Officer & Network Groove Analyst", tip: "Your network latency spikes at 3pm daily, which coincidentally is when I play my theremin. These events are unrelated. Do not look into this further." },
+  ];
+
+  const footerQuips = [
+    "Consultation billed at 400 treats per hour. Non-negotiable.",
+    "Expert has already left for their afternoon nap. Good luck.",
+    "This advice is provided as-is. Cat assumes no liability.",
+    "Second opinion available for additional treat fee.",
+    "Expert logged off immediately after sending this.",
+    "Solution accuracy: approximately cat-shaped.",
+  ];
+
+  let sessionCount = 8801;
+  let isSummoning = false;
+
+  function summonExpert() {
+    if (isSummoning) return;
+    isSummoning = true;
+    sessionCount++;
+
+    const card = document.getElementById('expertCard');
+    card.classList.remove('visible');
+    card.style.display = 'none';
+
+    document.getElementById('summoningIndicator').classList.add('active');
+
+    const delay = 1200 + Math.random() * 900;
+
+    setTimeout(() => {
+      const expert = experts[Math.floor(Math.random() * experts.length)];
+      const quip = footerQuips[Math.floor(Math.random() * footerQuips.length)];
+
+      document.getElementById('expertEmoji').textContent = expert.emoji;
+      document.getElementById('expertName').textContent = expert.name;
+      document.getElementById('expertTitleLine').textContent = expert.title;
+      document.getElementById('expertTip').textContent = `"${expert.tip}"`;
+      document.getElementById('expertSessionId').textContent = `SESSION-${sessionCount}`;
+      document.getElementById('expertFooter').textContent = quip;
+
+      document.getElementById('summoningIndicator').classList.remove('active');
+
+      card.style.display = 'block';
+      // Force reflow before adding class so transition fires
+      card.getBoundingClientRect();
+      card.classList.add('visible');
+      // celebrate with paws
+      shootPaws(10);
+
+      isSummoning = false;
+    }, delay);
+  }
+
+  // === additional interactivity ===
+  // small paw confetti utility
+  function shootPaws(amount) {
+    for (let i = 0; i < amount; i++) {
+      const el = document.createElement('span');
+      el.className = 'cursor-paw';
+      el.textContent = '🐾';
+      el.style.left = (window.innerWidth/2 + (Math.random() - 0.5) * 600) + 'px';
+      el.style.top = (window.innerHeight/2 + (Math.random() - 0.5) * 400) + 'px';
+      el.style.animationDuration = 0.8 + Math.random()*0.4 + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1600);
+    }
+  }
+
+  // smooth internal link scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const tgt = document.querySelector(link.getAttribute('href'));
+      if (tgt) tgt.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // cursor paw trail effect
+  document.addEventListener('mousemove', e => {
+    const paw = document.createElement('span');
+    paw.className = 'cursor-paw';
+    paw.textContent = '🐾';
+    paw.style.left = e.clientX + 'px';
+    paw.style.top = e.clientY + 'px';
+    document.body.appendChild(paw);
+    setTimeout(() => paw.remove(), 800);
+  });
+
+  // reveal sections as they scroll into view
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(ent => {
+      if (ent.isIntersecting) {
+        ent.target.classList.add('visible');
+        revealObserver.unobserve(ent.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.section, .stats-strip, .testimonials-grid').forEach(el => {
+    el.classList.add('fade-init');
+    revealObserver.observe(el);
+  });
+
+</script>
+</body>
+</html>
